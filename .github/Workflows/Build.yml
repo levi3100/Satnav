@@ -25,7 +25,7 @@ jobs:
           $BT/zipalign -f 4 base.apk satnav.apk
           keytool -genkeypair -keystore k.jks -storepass android -keypass android -alias k -keyalg RSA -validity 10000 -dname CN=satnav
           $BT/apksigner sign --ks k.jks --ks-pass pass:android satnav.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: satnav-apk
           path: satnav.apk
